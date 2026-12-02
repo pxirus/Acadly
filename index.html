@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acadly helps students organise assignments, tests and academic deadlines.">
+  <title>Acadly — Stay ahead of your deadlines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Acadly home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>acad<span class="brand-light">ly</span></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-item" data-view="assignments"><span class="nav-icon">☷</span> Assignments <span class="nav-count" id="navAssignmentCount">0</span></button>
+        <button class="nav-item" data-view="tests"><span class="nav-icon">▣</span> Tests & exams</button>
+        <button class="nav-item" data-view="reminders"><span class="nav-icon">♧</span> Reminders <span class="nav-dot" id="navReminderDot"></span></button>
+        <button class="nav-item" data-view="progress"><span class="nav-icon">◔</span> My progress</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <div class="tip-spark">✳</div>
+          <strong>Small steps add up.</strong>
+          <p>Stay consistent, keep moving, and give yourself credit for every task you finish.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">S</div>
+          <div><strong>Student workspace</strong><small>Your personal planner</small></div>
+          <span class="profile-more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button notification-button" id="headerBell" aria-label="Open reminders">♧<span class="notification-badge" id="unreadBadge">0</span></button>
+          <div class="top-avatar">S</div>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-row">
+          <div><div class="eyebrow">YOUR ACADEMIC SPACE</div><h1 id="greeting">Good day, student <span>✦</span></h1><p class="subtitle">A little organisation goes a long way. Here's your day at a glance.</p></div>
+          <button class="primary-button" id="quickAdd"><span>＋</span> Add new task</button>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card stat-purple"><div class="stat-top"><span>Total assignments</span><span class="stat-icon">☷</span></div><div class="stat-value" id="statTotal">0</div><div class="stat-foot">In your workspace</div></article>
+          <article class="stat-card stat-green"><div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div><div class="stat-value" id="statCompleted">0</div><div class="stat-foot">Tasks checked off</div></article>
+          <article class="stat-card stat-orange"><div class="stat-top"><span>Pending</span><span class="stat-icon">◷</span></div><div class="stat-value" id="statPending">0</div><div class="stat-foot">Still on your list</div></article>
+          <article class="stat-card stat-pink"><div class="stat-top"><span>Overdue</span><span class="stat-icon">!</span></div><div class="stat-value" id="statOverdue">0</div><div class="stat-foot">Need your attention</div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel task-panel">
+            <div class="panel-heading"><div><h2>Upcoming assignments</h2><p>Your next deadlines, all in one place.</p></div><button class="text-button" data-go="assignments">View all <span>→</span></button></div>
+            <div id="dashboardTasks" class="compact-list"></div>
+          </section>
+          <section class="panel progress-panel">
+            <div class="panel-heading"><div><h2>Overall progress</h2><p>Keep your momentum going.</p></div><span class="mini-icon">↗</span></div>
+            <div class="progress-circle-wrap"><div class="progress-circle" id="progressCircle"><div><strong id="progressPercent">0%</strong><small>completed</small></div></div></div>
+            <div class="progress-legend"><span><i class="legend-dot purple-dot"></i> Completed</span><strong id="progressCount">0 of 0 tasks</strong></div>
+            <div class="progress-track"><span id="progressBar"></span></div>
+            <div class="quote-box">“Focus on progress, not perfection.”</div>
+          </section>
+        </div>
+
+        <section class="panel reminder-preview">
+          <div class="panel-heading"><div><h2>Coming up</h2><p>Tests and deadlines you should know about.</p></div><button class="text-button" data-go="reminders">All reminders <span>→</span></button></div>
+          <div id="dashboardReminders" class="reminder-row-list"></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-assignments">
+        <div class="page-heading"><div><div class="eyebrow">STAY ON TRACK</div><h1>Assignments</h1><p class="subtitle">Keep every submission organised and under control.</p></div><button class="primary-button" id="addAssignment"><span>＋</span> Add assignment</button></div>
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="assignmentSearch" type="search" placeholder="Search assignments..."></label><select id="assignmentFilter" aria-label="Filter assignments"><option value="all">All assignments</option><option value="pending">Pending</option><option value="completed">Completed</option><option value="overdue">Overdue</option></select><select id="subjectFilter" aria-label="Filter by subject"><option value="all">All subjects</option></select></div>
+        <div id="assignmentList" class="assignment-grid"></div>
+        <div id="assignmentEmpty" class="empty-state hidden"><div>☷</div><h3>No assignments found</h3><p>Add an assignment or change your search and filters.</p></div>
+      </section>
+
+      <section class="view" id="view-tests">
+        <div class="page-heading"><div><div class="eyebrow">BE PREPARED</div><h1>Tests & exams</h1><p class="subtitle">Know what's coming up and give yourself time to prepare.</p></div><button class="primary-button" id="addTest"><span>＋</span> Add test</button></div>
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="testSearch" type="search" placeholder="Search tests..."></label><select id="testFilter"><option value="all">All tests</option><option value="upcoming">Upcoming</option><option value="past">Past</option></select></div>
+        <div id="testList" class="test-list"></div>
+        <div id="testEmpty" class="empty-state hidden"><div>▣</div><h3>No tests added yet</h3><p>Add your next test or exam to keep it on your radar.</p></div>
+      </section>
+
+      <section class="view" id="view-reminders">
+        <div class="page-heading"><div><div class="eyebrow">DON'T MISS A THING</div><h1>Reminder centre</h1><p class="subtitle">A clear view of the deadlines that need your attention.</p></div><button class="quiet-button" id="markAllRead">Mark all as read</button></div>
+        <div class="reminder-tabs"><button class="reminder-tab active" data-reminder-filter="all">All reminders</button><button class="reminder-tab" data-reminder-filter="unread">Unread</button></div>
+        <div id="reminderList" class="full-reminder-list"></div>
+        <div id="reminderEmpty" class="empty-state hidden"><div>♧</div><h3>You're all caught up</h3><p>When a deadline gets close, your reminders will appear here.</p></div>
+      </section>
+
+      <section class="view" id="view-progress">
+        <div class="page-heading"><div><div class="eyebrow">YOUR MOMENTUM</div><h1>My progress</h1><p class="subtitle">See how much you've accomplished so far.</p></div></div>
+        <div class="progress-overview">
+          <div class="panel big-progress"><div class="eyebrow">TASK COMPLETION</div><div class="big-number" id="bigProgress">0%</div><p class="subtitle">of your tracked assignments completed</p><div class="progress-track large"><span id="bigProgressBar"></span></div></div>
+          <div class="panel breakdown"><h2>Task breakdown</h2><div class="breakdown-row"><span>Completed</span><strong id="breakCompleted">0</strong></div><div class="breakdown-row"><span>Pending</span><strong id="breakPending">0</strong></div><div class="breakdown-row"><span>Overdue</span><strong id="breakOverdue">0</strong></div><div class="breakdown-row"><span>Total</span><strong id="breakTotal">0</strong></div></div>
+        </div>
+        <div class="panel progress-note"><div class="note-icon">✦</div><div><h3>Keep showing up.</h3><p>Every completed task is progress. Add your academic work and Acadly will help you keep track of it.</p></div></div>
+      </section>
+
+      <footer class="footer">Made for your next small win. <span>Acadly © <span id="year"></span></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="taskModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h2 id="modalTitle">Add assignment</h2></div><button class="close-button" id="closeModal" aria-label="Close">×</button></div>
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+        <div class="form-grid">
+          <label class="form-field full"><span>Title *</span><input id="taskTitle" required maxlength="70" placeholder="e.g. Calculus Assignment 2"></label>
+          <label class="form-field"><span>Subject *</span><input id="taskSubject" required maxlength="40" placeholder="e.g. Mathematics"></label>
+          <label class="form-field"><span>Due date *</span><input id="taskDate" type="date" required></label>
+          <label class="form-field"><span>Due time</span><input id="taskTime" type="time" value="23:59"></label>
+          <label class="form-field"><span>Priority</span><select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></label>
+          <label class="form-field full"><span>Description</span><textarea id="taskDescription" rows="3" maxlength="240" placeholder="What needs to be done?"></textarea></label>
+          <label class="form-field"><span>Remind me</span><select id="taskReminder"><option value="0">On the due date</option><option value="1" selected>1 day before</option><option value="2">2 days before</option><option value="7">1 week before</option></select></label>
+        </div>
+        <div class="form-actions"><button type="button" class="quiet-button" id="cancelTask">Cancel</button><button type="submit" class="primary-button">Save assignment</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="testModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="testModalTitle">
+      <div class="modal-heading"><div><div class="eyebrow">PLAN AHEAD</div><h2 id="testModalTitle">Add test or exam</h2></div><button class="close-button" id="closeTestModal" aria-label="Close">×</button></div>
+      <form id="testForm">
+        <input type="hidden" id="testId">
+        <div class="form-grid">
+          <label class="form-field full"><span>Test name *</span><input id="testTitle" required maxlength="70" placeholder="e.g. Digital Design class test"></label>
+          <label class="form-field"><span>Subject *</span><input id="testSubject" required maxlength="40" placeholder="e.g. ECE"></label>
+          <label class="form-field"><span>Test date *</span><input id="testDate" type="date" required></label>
+          <label class="form-field"><span>Test time</span><input id="testTime" type="time" value="10:00"></label>
+          <label class="form-field"><span>Remind me</span><select id="testReminder"><option value="0">On the test day</option><option value="1" selected>1 day before</option><option value="2">2 days before</option><option value="7">1 week before</option></select></label>
+          <label class="form-field full"><span>Topics / preparation notes</span><textarea id="testNotes" rows="3" maxlength="240" placeholder="Topics to revise, chapters, etc."></textarea></label>
+        </div>
+        <div class="form-actions"><button type="button" class="quiet-button" id="cancelTest">Cancel</button><button type="submit" class="primary-button">Save test</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
